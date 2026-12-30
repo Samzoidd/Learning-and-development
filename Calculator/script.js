@@ -1,17 +1,31 @@
-let output="";
-let number1="";
-let number2="";
-const numbers=document.querySelectorAll(".number");
-const back=document.getElementById("all_clear");
-const add=document.getElementById("addition");
-const sub=document.getElementById("subtraction");
-const div=document.getElementById("division");
-const multi=document.getElementById("multiplication");
-const result=document.getElementById("ans")
-const show=document.getElementById("display");
-function append(){
-    output=output+number;
-    show.textcontent=output;
-}
-numbers.addEventListener("click",append);
 
+const num=document.querySelectorAll(".number");
+const op=document.querySelectorAll(".operator");
+const an=document.getElementById("ans");
+const backs=document.getElementById("back");
+const space=document.getElementById("all_clear");
+const dis=document.getElementById("display");
+
+an.addEventListener("click",function(){
+    dis.textContent=eval(dis.textContent);
+})
+function clear(){
+    dis.textContent=dis.textContent.slice(0,-1);
+}
+backs.addEventListener("click",clear);
+function clea(){
+    dis.textContent="";
+}
+space.addEventListener("click",clea);
+
+num.forEach(function(button) {
+    button.addEventListener("click", function(){
+        dis.textContent+=button.textContent;
+    });
+});
+
+op.forEach(function(button) {
+    button.addEventListener("click", function(){
+        dis.textContent+=button.textContent;
+    });
+});
